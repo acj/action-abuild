@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Check out aports
-      uses: actions/checkout@master
+      uses: actions/checkout
     - name: Try building the new release version
       uses: acj/action-abuild@v1
       with:
