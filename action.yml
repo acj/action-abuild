@@ -3,9 +3,6 @@ description: 'Builds an Alpine Linux package with the specified version'
 
 author: Adam Jensen <acjensen@gmail.com>
 
-secrets:
-  - GITHUB_TOKEN
-
 inputs:
   package_path:
     description: 'Path to the package to build (e.g., main/nginx)'
@@ -13,6 +10,10 @@ inputs:
   release_version:
     description: 'The version number to use when building the package'
     required: true
+
+outputs:
+  packages_dir:
+    description: 'Directory containing the built .apk packages'
 
 runs:
   using: 'docker'

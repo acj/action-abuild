@@ -19,8 +19,11 @@ jobs:
     - name: Check out aports
       uses: actions/checkout
     - name: Try building the new release version
+      id: abuild
       uses: acj/action-abuild@v1
       with:
-        PACKAGE_PATH: "main/curl"
-        RELEASE_VERSION: "1.2.3"
+        package_path: "main/curl"
+        release_version: "1.2.3"
+    - name: Show where the packages landed
+      run: echo "Built packages in ${{ steps.abuild.outputs.packages_dir }}"
 ```
